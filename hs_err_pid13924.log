@@ -1,0 +1,349 @@
+#
+# A fatal error has been detected by the Java Runtime Environment:
+#
+#  EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x00007ffc6a6f708f, pid=13924, tid=0x0000000000004910
+#
+# JRE version: Java(TM) SE Runtime Environment (8.0_391) (build 1.8.0_391-b13)
+# Java VM: Java HotSpot(TM) 64-Bit Server VM (25.391-b13 mixed mode windows-amd64 compressed oops)
+# Problematic frame:
+# C  [igxelpicd64.dll+0x21708f]
+#
+# Failed to write core dump. Minidumps are not enabled by default on client versions of Windows
+#
+# If you would like to submit a bug report, please visit:
+#   http://bugreport.java.com/bugreport/crash.jsp
+# The crash happened outside the Java Virtual Machine in native code.
+# See problematic frame for where to report the bug.
+#
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x00000165abeaf000):  JavaThread "AWT-EventQueue-0" [_thread_in_native, id=18704, stack(0x0000005e01100000,0x0000005e01200000)]
+
+siginfo: ExceptionCode=0xc0000005, reading address 0x0000000000031100
+
+Registers:
+RAX=0x0000000000000000, RBX=0x0000000000000000, RCX=0x00007ffc6b7681e0, RDX=0x00000165abf41460
+RSP=0x0000005e011fdd60, RBP=0x000000004d010c35, RSI=0x0000000000000016, RDI=0x000000004d010c35
+R8 =0x0000000000000014, R9 =0x0000005e7f147000, R10=0x0000000000000000, R11=0x0000000000000246
+R12=0x0000000000000000, R13=0x00000165acb66260, R14=0x00007ffcea179940, R15=0x00000165abeaf000
+RIP=0x00007ffc6a6f708f, EFLAGS=0x0000000000010246
+
+Top of Stack: (sp=0x0000005e011fdd60)
+0x0000005e011fdd60:   00000165ade138b0 0000000000000000
+0x0000005e011fdd70:   00007ffcea090000 00007ffd19840679
+0x0000005e011fdd80:   000000004d010c35 0000016500000000
+0x0000005e011fdd90:   00007ffcea090000 000000000048097c
+0x0000005e011fdda0:   000000004d010c35 00007ffd1a4d37cb
+0x0000005e011fddb0:   00000165abeaf000 00007ffcea179940
+0x0000005e011fddc0:   00000165ade138b0 00000165ade138b0
+0x0000005e011fddd0:   00000165abeaf000 00007ffcea09816e
+0x0000005e011fdde0:   00000165ac073c20 00000165ade138b0
+0x0000005e011fddf0:   00000165ade138b0 00000165ade138b0
+0x0000005e011fde00:   0000000000000000 0000000000000000
+0x0000005e011fde10:   0000000000000000 00007ffd1a53d308
+0x0000005e011fde20:   0000005e011fdf48 000000004d010c35
+0x0000005e011fde30:   0000000000000000 00007ffcea090000
+0x0000005e011fde40:   0000005e011fdf20 00007ffd1a4d4b77
+0x0000005e011fde50:   0000005e011fdf20 0000000000000000 
+
+Instructions: (pc=0x00007ffc6a6f708f)
+0x00007ffc6a6f706f:   16 48 8d 8b 08 11 03 00 48 8b d3 e8 91 af 0d 00
+0x00007ffc6a6f707f:   48 8b 0d ba b8 f4 00 83 b9 60 10 00 00 00 75 1a
+0x00007ffc6a6f708f:   80 bb 00 11 03 00 00 74 11 48 8d 8b f0 12 03 00
+0x00007ffc6a6f709f:   48 8b d7 e8 55 80 e4 ff eb 08 48 8b cf e8 2f 00 
+
+
+Register to memory mapping:
+
+RAX=0x0000000000000000 is an unknown value
+RBX=0x0000000000000000 is an unknown value
+RCX=0x00007ffc6b7681e0 is an unknown value
+RDX=0x00000165abf41460 is an unknown value
+RSP=0x0000005e011fdd60 is pointing into the stack for thread: 0x00000165abeaf000
+RBP=0x000000004d010c35 is an unknown value
+RSI=0x0000000000000016 is an unknown value
+RDI=0x000000004d010c35 is an unknown value
+R8 =0x0000000000000014 is an unknown value
+R9 =0x0000005e7f147000 is an unknown value
+R10=0x0000000000000000 is an unknown value
+R11=0x0000000000000246 is an unknown value
+R12=0x0000000000000000 is an unknown value
+R13={method} {0x00000165acb66268} 'SwapBuffers' '(J)Z' in 'jogamp/nativewindow/windows/GDI'
+R14=0x00007ffcea179940 is an unknown value
+R15=0x00000165abeaf000 is a thread
+
+
+Stack: [0x0000005e01100000,0x0000005e01200000],  sp=0x0000005e011fdd60,  free space=1015k
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+C  [igxelpicd64.dll+0x21708f]
+C  [opengl32.dll+0x816e]
+C  [gdi32full.dll+0x64b77]
+C  [nativewindow_win32.dll+0x2b6d]
+C  0x0000016594c0a02e
+
+Java frames: (J=compiled Java code, j=interpreted, Vv=VM code)
+j  jogamp.nativewindow.windows.GDI.SwapBuffers(J)Z+0
+j  jogamp.opengl.windows.wgl.WGLUtil.SwapBuffers(J)Z+12
+j  jogamp.opengl.windows.wgl.WindowsWGLDrawable.swapBuffersImpl(Z)V+23
+j  jogamp.opengl.GLDrawableImpl.swapBuffers()V+67
+j  com.jogamp.opengl.awt.GLCanvas$13.run()V+45
+j  java.awt.event.InvocationEvent.dispatch()V+11
+j  java.awt.EventQueue.dispatchEventImpl(Ljava/awt/AWTEvent;Ljava/lang/Object;)V+21
+j  java.awt.EventQueue.access$500(Ljava/awt/EventQueue;Ljava/awt/AWTEvent;Ljava/lang/Object;)V+3
+j  java.awt.EventQueue$3.run()Ljava/lang/Void;+32
+j  java.awt.EventQueue$3.run()Ljava/lang/Object;+1
+v  ~StubRoutines::call_stub
+j  java.security.AccessController.doPrivileged(Ljava/security/PrivilegedAction;Ljava/security/AccessControlContext;)Ljava/lang/Object;+0
+j  java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(Ljava/security/PrivilegedAction;Ljava/security/AccessControlContext;Ljava/security/AccessControlContext;)Ljava/lang/Object;+18
+j  java.awt.EventQueue.dispatchEvent(Ljava/awt/AWTEvent;)V+46
+j  java.awt.EventDispatchThread.pumpOneEventForFilters(I)V+140
+j  java.awt.EventDispatchThread.pumpEventsForFilter(ILjava/awt/Conditional;Ljava/awt/EventFilter;)V+35
+j  java.awt.EventDispatchThread.pumpEventsForHierarchy(ILjava/awt/Conditional;Ljava/awt/Component;)V+11
+j  java.awt.EventDispatchThread.pumpEvents(ILjava/awt/Conditional;)V+4
+j  java.awt.EventDispatchThread.pumpEvents(Ljava/awt/Conditional;)V+3
+j  java.awt.EventDispatchThread.run()V+9
+v  ~StubRoutines::call_stub
+
+---------------  P R O C E S S  ---------------
+
+Java Threads: ( => current thread )
+  0x00000165abef9800 JavaThread "Thread-0-SharedResourceRunner" daemon [_thread_blocked, id=17080, stack(0x0000005e01200000,0x0000005e01300000)]
+=>0x00000165abeaf000 JavaThread "AWT-EventQueue-0" [_thread_in_native, id=18704, stack(0x0000005e01100000,0x0000005e01200000)]
+  0x00000165abd3c000 JavaThread "AWT-Windows" daemon [_thread_in_native, id=22084, stack(0x0000005e01000000,0x0000005e01100000)]
+  0x00000165abd2f800 JavaThread "AWT-Shutdown" [_thread_blocked, id=22892, stack(0x0000005e00f00000,0x0000005e01000000)]
+  0x00000165abcc8800 JavaThread "Java2D Disposer" daemon [_thread_blocked, id=20864, stack(0x0000005e00e00000,0x0000005e00f00000)]
+  0x0000016593080000 JavaThread "DestroyJavaVM" [_thread_blocked, id=13512, stack(0x0000005e7f500000,0x0000005e7f600000)]
+  0x00000165ab922000 JavaThread "Thread-0" [_thread_blocked, id=12736, stack(0x0000005e00c00000,0x0000005e00d00000)]
+  0x00000165ab86e800 JavaThread "Service Thread" daemon [_thread_blocked, id=20120, stack(0x0000005e00a00000,0x0000005e00b00000)]
+  0x00000165ab7d3000 JavaThread "C1 CompilerThread3" daemon [_thread_blocked, id=3040, stack(0x0000005e00900000,0x0000005e00a00000)]
+  0x00000165ab7d1800 JavaThread "C2 CompilerThread2" daemon [_thread_blocked, id=12272, stack(0x0000005e00800000,0x0000005e00900000)]
+  0x00000165ab7cc800 JavaThread "C2 CompilerThread1" daemon [_thread_blocked, id=20312, stack(0x0000005e00700000,0x0000005e00800000)]
+  0x00000165ab7c0000 JavaThread "C2 CompilerThread0" daemon [_thread_blocked, id=21544, stack(0x0000005e00600000,0x0000005e00700000)]
+  0x00000165ab7be800 JavaThread "Monitor Ctrl-Break" daemon [_thread_in_native, id=13372, stack(0x0000005e00500000,0x0000005e00600000)]
+  0x00000165a92b9800 JavaThread "Attach Listener" daemon [_thread_blocked, id=14580, stack(0x0000005e00400000,0x0000005e00500000)]
+  0x00000165a92b9000 JavaThread "Signal Dispatcher" daemon [_thread_blocked, id=2876, stack(0x0000005e00300000,0x0000005e00400000)]
+  0x00000165a928f000 JavaThread "Finalizer" daemon [_thread_blocked, id=14712, stack(0x0000005e00200000,0x0000005e00300000)]
+  0x00000165a9285800 JavaThread "Reference Handler" daemon [_thread_blocked, id=17292, stack(0x0000005e00100000,0x0000005e00200000)]
+
+Other Threads:
+  0x00000165a925d800 VMThread [stack: 0x0000005e00000000,0x0000005e00100000] [id=20960]
+  0x00000165ab878000 WatcherThread [stack: 0x0000005e00b00000,0x0000005e00c00000] [id=23220]
+
+VM state:not at safepoint (normal execution)
+
+VM Mutex/Monitor currently owned by a thread: None
+
+heap address: 0x0000000084400000, size: 1980 MB, Compressed Oops mode: 32-bit
+Narrow klass base: 0x0000000000000000, Narrow klass shift: 3
+Compressed class space size: 1073741824 Address: 0x0000000100000000
+
+Heap:
+ PSYoungGen      total 36864K, used 20796K [0x00000000d6c00000, 0x00000000d9500000, 0x0000000100000000)
+  eden space 31744K, 52% used [0x00000000d6c00000,0x00000000d7c67370,0x00000000d8b00000)
+  from space 5120K, 78% used [0x00000000d8b00000,0x00000000d8ee7d68,0x00000000d9000000)
+  to   space 5120K, 0% used [0x00000000d9000000,0x00000000d9000000,0x00000000d9500000)
+ ParOldGen       total 84992K, used 0K [0x0000000084400000, 0x0000000089700000, 0x00000000d6c00000)
+  object space 84992K, 0% used [0x0000000084400000,0x0000000084400000,0x0000000089700000)
+ Metaspace       used 14968K, capacity 15098K, committed 15488K, reserved 1062912K
+  class space    used 1514K, capacity 1571K, committed 1664K, reserved 1048576K
+
+Card table byte_map: [0x00000165a3fb0000,0x00000165a4390000] byte_map_base: 0x00000165a3b8e000
+
+Marking Bits: (ParMarkBitMap*) 0x00007ffc81756040
+ Begin Bits: [0x00000165a4630000, 0x00000165a6520000)
+ End Bits:   [0x00000165a6520000, 0x00000165a8410000)
+
+Polling page: 0x0000016593510000
+
+CodeCache: size=245760Kb used=3168Kb max_used=3168Kb free=242591Kb
+ bounds [0x0000016594bf0000, 0x0000016594f10000, 0x00000165a3bf0000]
+ total_blobs=1582 nmethods=762 adapters=733
+ compilation: enabled
+
+Compilation events (10 events):
+Event: 1.662 Thread 0x00000165ab7d3000  757       3       java.nio.Buffer::limit (53 bytes)
+Event: 1.662 Thread 0x00000165ab7d3000 nmethod 757 0x0000016594f03590 code [0x0000016594f03700, 0x0000016594f03a10]
+Event: 1.665 Thread 0x00000165ab7d3000  759   !   3       sun.awt.AppContext::get (123 bytes)
+Event: 1.665 Thread 0x00000165ab7d3000 nmethod 759 0x0000016594f078d0 code [0x0000016594f07a80, 0x0000016594f08350]
+Event: 1.665 Thread 0x00000165ab7d3000  760       1       java.awt.AWTEvent::getID (5 bytes)
+Event: 1.665 Thread 0x00000165ab7d3000 nmethod 760 0x0000016594f08790 code [0x0000016594f088e0, 0x0000016594f089f8]
+Event: 1.667 Thread 0x00000165ab7d3000  761   !   3       java.lang.ClassLoader::findNative (86 bytes)
+Event: 1.667 Thread 0x00000165ab7d3000 nmethod 761 0x0000016594f08cd0 code [0x0000016594f08e80, 0x0000016594f09740]
+Event: 1.676 Thread 0x00000165ab7d3000  762       3       sun.util.locale.LocaleUtils::toLower (17 bytes)
+Event: 1.676 Thread 0x00000165ab7d3000 nmethod 762 0x0000016594f09ad0 code [0x0000016594f09c40, 0x0000016594f09eb8]
+
+GC Heap History (2 events):
+Event: 1.062 GC heap before
+{Heap before GC invocations=1 (full 0):
+ PSYoungGen      total 36864K, used 31744K [0x00000000d6c00000, 0x00000000d9500000, 0x0000000100000000)
+  eden space 31744K, 100% used [0x00000000d6c00000,0x00000000d8b00000,0x00000000d8b00000)
+  from space 5120K, 0% used [0x00000000d9000000,0x00000000d9000000,0x00000000d9500000)
+  to   space 5120K, 0% used [0x00000000d8b00000,0x00000000d8b00000,0x00000000d9000000)
+ ParOldGen       total 84992K, used 0K [0x0000000084400000, 0x0000000089700000, 0x00000000d6c00000)
+  object space 84992K, 0% used [0x0000000084400000,0x0000000084400000,0x0000000089700000)
+ Metaspace       used 12982K, capacity 13134K, committed 13440K, reserved 1060864K
+  class space    used 1264K, capacity 1345K, committed 1408K, reserved 1048576K
+Event: 1.068 GC heap after
+Heap after GC invocations=1 (full 0):
+ PSYoungGen      total 36864K, used 3999K [0x00000000d6c00000, 0x00000000d9500000, 0x0000000100000000)
+  eden space 31744K, 0% used [0x00000000d6c00000,0x00000000d6c00000,0x00000000d8b00000)
+  from space 5120K, 78% used [0x00000000d8b00000,0x00000000d8ee7d68,0x00000000d9000000)
+  to   space 5120K, 0% used [0x00000000d9000000,0x00000000d9000000,0x00000000d9500000)
+ ParOldGen       total 84992K, used 0K [0x0000000084400000, 0x0000000089700000, 0x00000000d6c00000)
+  object space 84992K, 0% used [0x0000000084400000,0x0000000084400000,0x0000000089700000)
+ Metaspace       used 12982K, capacity 13134K, committed 13440K, reserved 1060864K
+  class space    used 1264K, capacity 1345K, committed 1408K, reserved 1048576K
+}
+
+Deoptimization events (5 events):
+Event: 0.204 Thread 0x00000165ab922000 Uncommon trap: reason=unstable_if action=reinterpret pc=0x0000016594d9e260 method=java.lang.String.indexOf([CII[CIII)I @ 134
+Event: 0.245 Thread 0x00000165ab922000 Uncommon trap: reason=unstable_if action=reinterpret pc=0x0000016594d9da98 method=sun.nio.cs.UTF_8$Encoder.encode([CII[B)I @ 33
+Event: 0.810 Thread 0x00000165ab922000 Uncommon trap: reason=unstable_if action=reinterpret pc=0x0000016594d9c948 method=java.lang.String.startsWith(Ljava/lang/String;I)Z @ 25
+Event: 1.598 Thread 0x00000165ab922000 Uncommon trap: reason=null_check action=make_not_entrant pc=0x0000016594d72ef0 method=java.lang.String.equals(Ljava/lang/Object;)Z @ 8
+Event: 1.613 Thread 0x00000165ab922000 Uncommon trap: reason=unstable_if action=reinterpret pc=0x0000016594edb274 method=java.lang.reflect.AccessibleObject.setAccessible0(Ljava/lang/reflect/AccessibleObject;Z)V @ 4
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (10 events):
+Event: 0.022 Thread 0x0000016593080000 Exception <a 'java/lang/NoSuchMethodError': Method sun.misc.Unsafe.defineClass(Ljava/lang/String;[BII)Ljava/lang/Class; name or signature does not match> (0x00000000d6c07ce0) thrown at [C:\jenkins\workspace\8-2-build-windows-x64-cygwin-sans-NAS\jdk8u391\5
+Event: 0.022 Thread 0x0000016593080000 Exception <a 'java/lang/NoSuchMethodError': Method sun.misc.Unsafe.prefetchRead(Ljava/lang/Object;J)V name or signature does not match> (0x00000000d6c07fc8) thrown at [C:\jenkins\workspace\8-2-build-windows-x64-cygwin-sans-NAS\jdk8u391\514\hotspot\src\sha
+Event: 0.082 Thread 0x00000165ab922000 Exception <a 'java/security/PrivilegedActionException'> (0x00000000d7010d88) thrown at [C:\jenkins\workspace\8-2-build-windows-x64-cygwin-sans-NAS\jdk8u391\514\hotspot\src\share\vm\prims\jvm.cpp, line 1513]
+Event: 0.082 Thread 0x00000165ab922000 Exception <a 'java/security/PrivilegedActionException'> (0x00000000d7010f98) thrown at [C:\jenkins\workspace\8-2-build-windows-x64-cygwin-sans-NAS\jdk8u391\514\hotspot\src\share\vm\prims\jvm.cpp, line 1513]
+Event: 0.087 Thread 0x00000165ab922000 Exception <a 'java/io/FileNotFoundException'> (0x00000000d7023950) thrown at [C:\jenkins\workspace\8-2-build-windows-x64-cygwin-sans-NAS\jdk8u391\514\hotspot\src\share\vm\prims\jni.cpp, line 710]
+Event: 0.106 Thread 0x00000165ab922000 Exception <a 'java/lang/NoSuchFieldError': method resolution failed> (0x00000000d7154a78) thrown at [C:\jenkins\workspace\8-2-build-windows-x64-cygwin-sans-NAS\jdk8u391\514\hotspot\src\share\vm\prims\methodHandles.cpp, line 1188]
+Event: 0.106 Thread 0x00000165ab922000 Exception <a 'java/lang/NoSuchFieldError': method resolution failed> (0x00000000d71628f0) thrown at [C:\jenkins\workspace\8-2-build-windows-x64-cygwin-sans-NAS\jdk8u391\514\hotspot\src\share\vm\prims\methodHandles.cpp, line 1188]
+Event: 0.132 Thread 0x00000165ab922000 Exception <a 'java/io/FileNotFoundException'> (0x00000000d72c55f0) thrown at [C:\jenkins\workspace\8-2-build-windows-x64-cygwin-sans-NAS\jdk8u391\514\hotspot\src\share\vm\prims\jni.cpp, line 710]
+Event: 1.598 Thread 0x00000165ab922000 Implicit null exception at 0x0000016594d72d22 to 0x0000016594d72ee1
+Event: 1.623 Thread 0x00000165ab922000 Exception <a 'java/lang/reflect/InvocationTargetException'> (0x00000000d7abc468) thrown at [C:\jenkins\workspace\8-2-build-windows-x64-cygwin-sans-NAS\jdk8u391\514\hotspot\src\share\vm\runtime\reflection.cpp, line 1092]
+
+Events (10 events):
+Event: 1.674 loading class sun/awt/im/CompositionAreaHandler
+Event: 1.674 loading class sun/awt/im/CompositionAreaHandler done
+Event: 1.674 loading class java/text/AttributedString
+Event: 1.675 loading class java/text/AttributedString done
+Event: 1.675 loading class java/text/AttributedString$AttributedStringIterator
+Event: 1.675 loading class java/text/AttributedCharacterIterator
+Event: 1.675 loading class java/text/CharacterIterator
+Event: 1.675 loading class java/text/CharacterIterator done
+Event: 1.675 loading class java/text/AttributedCharacterIterator done
+Event: 1.675 loading class java/text/AttributedString$AttributedStringIterator done
+
+
+Dynamic libraries:
+0x00007ff76d3b0000 - 0x00007ff76d3fa000 	C:\Program Files\Java\jdk-1.8\bin\java.exe
+0x00007ffd1cf20000 - 0x00007ffd1d187000 	C:\WINDOWS\SYSTEM32\ntdll.dll
+0x00007ffd1bc50000 - 0x00007ffd1bd19000 	C:\WINDOWS\System32\KERNEL32.DLL
+0x00007ffd19800000 - 0x00007ffd19bf1000 	C:\WINDOWS\System32\KERNELBASE.dll
+0x00007ffd1ba90000 - 0x00007ffd1bb4b000 	C:\WINDOWS\System32\ADVAPI32.dll
+0x00007ffd1b560000 - 0x00007ffd1b609000 	C:\WINDOWS\System32\msvcrt.dll
+0x00007ffd1bd20000 - 0x00007ffd1bdc7000 	C:\WINDOWS\System32\sechost.dll
+0x00007ffd1ae60000 - 0x00007ffd1af78000 	C:\WINDOWS\System32\RPCRT4.dll
+0x00007ffd1be60000 - 0x00007ffd1c025000 	C:\WINDOWS\System32\USER32.dll
+0x00007ffd1a650000 - 0x00007ffd1a677000 	C:\WINDOWS\System32\win32u.dll
+0x00007ffd1b980000 - 0x00007ffd1b9ab000 	C:\WINDOWS\System32\GDI32.dll
+0x00007ffd1a470000 - 0x00007ffd1a59b000 	C:\WINDOWS\System32\gdi32full.dll
+0x00007ffd1a7d0000 - 0x00007ffd1a873000 	C:\WINDOWS\System32\msvcp_win.dll
+0x00007ffd1a880000 - 0x00007ffd1a9cb000 	C:\WINDOWS\System32\ucrtbase.dll
+0x00007ffcf5b80000 - 0x00007ffcf5e13000 	C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.8037_none_3e092faae333b53b\COMCTL32.dll
+0x00007ffd1c1a0000 - 0x00007ffd1c1d1000 	C:\WINDOWS\System32\IMM32.DLL
+0x00007ffce7530000 - 0x00007ffce754b000 	C:\Program Files\Java\jdk-1.8\jre\bin\vcruntime140.dll
+0x00007ffcf23c0000 - 0x00007ffcf23cc000 	C:\Program Files\Java\jdk-1.8\jre\bin\vcruntime140_1.dll
+0x00007ffcb94c0000 - 0x00007ffcb954e000 	C:\Program Files\Java\jdk-1.8\jre\bin\msvcp140.dll
+0x00007ffc80f20000 - 0x00007ffc817d0000 	C:\Program Files\Java\jdk-1.8\jre\bin\server\jvm.dll
+0x00007ffd1be50000 - 0x00007ffd1be58000 	C:\WINDOWS\System32\PSAPI.DLL
+0x00007ffcefd70000 - 0x00007ffcefd7a000 	C:\WINDOWS\SYSTEM32\WSOCK32.dll
+0x00007ffd1bdd0000 - 0x00007ffd1be44000 	C:\WINDOWS\System32\WS2_32.dll
+0x00007ffd16e90000 - 0x00007ffd16ec5000 	C:\WINDOWS\SYSTEM32\WINMM.dll
+0x00007ffd0d950000 - 0x00007ffd0d95b000 	C:\WINDOWS\SYSTEM32\VERSION.dll
+0x00007ffd18590000 - 0x00007ffd185ab000 	C:\WINDOWS\SYSTEM32\kernel.appcore.dll
+0x00007ffcf1b60000 - 0x00007ffcf1b70000 	C:\Program Files\Java\jdk-1.8\jre\bin\verify.dll
+0x00007ffce6aa0000 - 0x00007ffce6acb000 	C:\Program Files\Java\jdk-1.8\jre\bin\java.dll
+0x00007ffc8f800000 - 0x00007ffc8f834000 	C:\Program Files\Java\jdk-1.8\jre\bin\instrument.dll
+0x00007ffce6e60000 - 0x00007ffce6e78000 	C:\Program Files\Java\jdk-1.8\jre\bin\zip.dll
+0x00007ffd1c5a0000 - 0x00007ffd1ccff000 	C:\WINDOWS\System32\SHELL32.dll
+0x00007ffd1ab50000 - 0x00007ffd1acba000 	C:\WINDOWS\System32\wintypes.dll
+0x00007ffd1c210000 - 0x00007ffd1c592000 	C:\WINDOWS\System32\combase.dll
+0x00007ffd19c00000 - 0x00007ffd1a464000 	C:\WINDOWS\System32\windows.storage.dll
+0x00007ffd1bb50000 - 0x00007ffd1bc47000 	C:\WINDOWS\System32\SHCORE.dll
+0x00007ffd1af80000 - 0x00007ffd1afe7000 	C:\WINDOWS\System32\shlwapi.dll
+0x00007ffd19720000 - 0x00007ffd19749000 	C:\WINDOWS\SYSTEM32\profapi.dll
+0x00007ffc93fa0000 - 0x00007ffc93fba000 	D:\IntelliJ IDEA Community Edition 2024.2.1\bin\breakgen64.dll
+0x00007ffc8f740000 - 0x00007ffc8f75c000 	C:\Program Files\Java\jdk-1.8\jre\bin\net.dll
+0x00007ffd18b00000 - 0x00007ffd18b6b000 	C:\WINDOWS\system32\mswsock.dll
+0x00007ffc8f5c0000 - 0x00007ffc8f73f000 	C:\Program Files\Java\jdk-1.8\jre\bin\awt.dll
+0x00007ffd1b9b0000 - 0x00007ffd1ba87000 	C:\WINDOWS\System32\OLEAUT32.dll
+0x00007ffd16050000 - 0x00007ffd160ef000 	C:\WINDOWS\SYSTEM32\apphelp.dll
+0x00007ffd17250000 - 0x00007ffd1727e000 	C:\WINDOWS\system32\DWMAPI.DLL
+0x00007ffd16f60000 - 0x00007ffd1700a000 	C:\WINDOWS\system32\uxtheme.dll
+0x00007ffcea090000 - 0x00007ffcea19e000 	C:\WINDOWS\system32\opengl32.dll
+0x00007ffcea250000 - 0x00007ffcea27d000 	C:\WINDOWS\SYSTEM32\GLU32.dll
+0x00007ffd17070000 - 0x00007ffd170b3000 	C:\WINDOWS\SYSTEM32\dxcore.dll
+0x00007ffc84380000 - 0x00007ffc844b3000 	C:\ProgramData\A-Volute\A-Volute.Nahimic\Modules\Scheduled\x64\AudioDevProps2.dll
+0x00007ffd1acc0000 - 0x00007ffd1ae55000 	C:\WINDOWS\System32\ole32.dll
+0x00007ffd1c030000 - 0x00007ffd1c18d000 	C:\WINDOWS\System32\MSCTF.dll
+0x00007ffd1a5a0000 - 0x00007ffd1a645000 	C:\WINDOWS\System32\bcryptPrimitives.dll
+0x00007ffd18de0000 - 0x00007ffd18dfb000 	C:\WINDOWS\SYSTEM32\CRYPTSP.dll
+0x00007ffd184f0000 - 0x00007ffd18529000 	C:\WINDOWS\system32\rsaenh.dll
+0x00007ffd18bb0000 - 0x00007ffd18be2000 	C:\WINDOWS\SYSTEM32\USERENV.dll
+0x00007ffd196f0000 - 0x00007ffd1971a000 	C:\WINDOWS\SYSTEM32\bcrypt.dll
+0x00007ffd18e00000 - 0x00007ffd18e0c000 	C:\WINDOWS\SYSTEM32\CRYPTBASE.dll
+0x00007ffd18050000 - 0x00007ffd18083000 	C:\WINDOWS\SYSTEM32\IPHLPAPI.DLL
+0x00007ffd1c190000 - 0x00007ffd1c19a000 	C:\WINDOWS\System32\NSI.dll
+0x00007ffd14280000 - 0x00007ffd1429d000 	C:\WINDOWS\SYSTEM32\dhcpcsvc6.DLL
+0x00007ffd14250000 - 0x00007ffd14273000 	C:\WINDOWS\SYSTEM32\dhcpcsvc.DLL
+0x00007ffd18090000 - 0x00007ffd181ba000 	C:\WINDOWS\SYSTEM32\DNSAPI.dll
+0x00007ffc8f560000 - 0x00007ffc8f573000 	C:\Program Files\Java\jdk-1.8\jre\bin\nio.dll
+0x00000000637c0000 - 0x00000000637cd000 	C:\Users\顯闉\AppData\Local\Temp\jogamp_0000\file_cache\jln2747057349660627700\jln2822438552692508790\natives\windows-amd64\gluegen-rt.dll
+0x00007ffce2540000 - 0x00007ffce2547000 	C:\Program Files\Java\jdk-1.8\jre\bin\jawt.dll
+0x000000006a440000 - 0x000000006a44d000 	C:\Users\顯闉\AppData\Local\Temp\jogamp_0000\file_cache\jln2747057349660627700\jln2822438552692508790\natives\windows-amd64\nativewindow_awt.dll
+0x000000006c100000 - 0x000000006c10f000 	C:\Users\顯闉\AppData\Local\Temp\jogamp_0000\file_cache\jln2747057349660627700\jln2822438552692508790\natives\windows-amd64\nativewindow_win32.dll
+0x0000000064500000 - 0x00000000645b1000 	C:\Users\顯闉\AppData\Local\Temp\jogamp_0000\file_cache\jln2747057349660627700\jln2822438552692508790\natives\windows-amd64\jogl_desktop.dll
+0x0000000064340000 - 0x00000000643a2000 	C:\Users\顯闉\AppData\Local\Temp\jogamp_0000\file_cache\jln2747057349660627700\jln2822438552692508790\natives\windows-amd64\jogl_mobile.dll
+0x00007ffd13450000 - 0x00007ffd134b0000 	C:\WINDOWS\SYSTEM32\directxdatabasehelper.dll
+0x00007ffd06fb0000 - 0x00007ffd06fca000 	C:\WINDOWS\SYSTEM32\windows.staterepositorycore.dll
+0x00007ffc6a4e0000 - 0x00007ffc6b847000 	C:\WINDOWS\System32\DriverStore\FileRepository\iigd_dch.inf_amd64_dcaf066277f8e071\igxelpicd64.dll
+0x00007ffd170c0000 - 0x00007ffd171fe000 	C:\WINDOWS\SYSTEM32\dxgi.dll
+0x00007ffc8f530000 - 0x00007ffc8f553000 	C:\WINDOWS\SYSTEM32\d3d12.dll
+0x00007ffd19660000 - 0x00007ffd196be000 	C:\WINDOWS\SYSTEM32\powrprof.dll
+0x00007ffd19640000 - 0x00007ffd19654000 	C:\WINDOWS\SYSTEM32\UMPDC.dll
+0x00007ffc8f3e0000 - 0x00007ffc8f528000 	C:\WINDOWS\System32\DriverStore\FileRepository\iigd_dch.inf_amd64_dcaf066277f8e071\igdml64.dll
+0x00007ffd19360000 - 0x00007ffd193b7000 	C:\WINDOWS\SYSTEM32\cfgmgr32.dll
+0x00007ffd0d980000 - 0x00007ffd0ddc2000 	C:\WINDOWS\System32\DriverStore\FileRepository\iigd_dch.inf_amd64_dcaf066277f8e071\igdgmm64.dll
+0x00007ffd0d8f0000 - 0x00007ffd0d916000 	C:\WINDOWS\System32\DriverStore\FileRepository\iigd_dch.inf_amd64_dcaf066277f8e071\igc64.dll
+0x00007ffd09400000 - 0x00007ffd0d677000 	C:\WINDOWS\System32\DriverStore\FileRepository\iigd_dch.inf_amd64_dcaf066277f8e071\igc1464.dll
+0x00007ffc8f390000 - 0x00007ffc8f3df000 	C:\Program Files\Java\jdk-1.8\jre\bin\fontmanager.dll
+0x00007ffcfb1d0000 - 0x00007ffcfb318000 	C:\WINDOWS\SYSTEM32\textinputframework.dll
+0x00007ffd15c70000 - 0x00007ffd15d97000 	C:\WINDOWS\SYSTEM32\CoreMessaging.dll
+0x00007ffd10220000 - 0x00007ffd10502000 	C:\WINDOWS\SYSTEM32\CoreUIComponents.dll
+0x00007ffd17660000 - 0x00007ffd178a2000 	C:\WINDOWS\SYSTEM32\dbghelp.dll
+
+VM Arguments:
+jvm_args: -javaagent:D:\IntelliJ IDEA Community Edition 2024.2.1\lib\idea_rt.jar=49672:D:\IntelliJ IDEA Community Edition 2024.2.1\bin -Dfile.encoding=UTF-8 
+java_command: Main
+java_class_path (initial): C:\Program Files\Java\jdk-1.8\jre\lib\charsets.jar;C:\Program Files\Java\jdk-1.8\jre\lib\deploy.jar;C:\Program Files\Java\jdk-1.8\jre\lib\ext\access-bridge-64.jar;C:\Program Files\Java\jdk-1.8\jre\lib\ext\cldrdata.jar;C:\Program Files\Java\jdk-1.8\jre\lib\ext\dnsns.jar;C:\Program Files\Java\jdk-1.8\jre\lib\ext\jaccess.jar;C:\Program Files\Java\jdk-1.8\jre\lib\ext\jfxrt.jar;C:\Program Files\Java\jdk-1.8\jre\lib\ext\localedata.jar;C:\Program Files\Java\jdk-1.8\jre\lib\ext\nashorn.jar;C:\Program Files\Java\jdk-1.8\jre\lib\ext\sunec.jar;C:\Program Files\Java\jdk-1.8\jre\lib\ext\sunjce_provider.jar;C:\Program Files\Java\jdk-1.8\jre\lib\ext\sunmscapi.jar;C:\Program Files\Java\jdk-1.8\jre\lib\ext\sunpkcs11.jar;C:\Program Files\Java\jdk-1.8\jre\lib\ext\zipfs.jar;C:\Program Files\Java\jdk-1.8\jre\lib\javaws.jar;C:\Program Files\Java\jdk-1.8\jre\lib\jce.jar;C:\Program Files\Java\jdk-1.8\jre\lib\jfr.jar;C:\Program Files\Java\jdk-1.8\jre\lib\jfxswt.jar;C:\Program Files\Java\jdk-1.8\jre\lib\jsse.jar;C:\Program Files\Java\jdk-1.8\jre\lib\management-agent.jar;C:\Program Files\Java\jdk-1.8\jre\lib\plugin.jar;C:\Program Files\Java\jdk-1.8\jre\lib\resources.jar;C:\Program Files\Java\jdk-1.8\jre\lib\rt.jar;C:\Users\顯闉\Documents\crossbow_expansion-1.20.2-1.2.1\OpenGL_2\out\production\OpenGL_2;C:\Users\顯闉\Downloads\JAR_WindowsOpenGL\gluegen-rt-natives-windows-amd64.jar;C:\Users\顯闉\Downloads\JAR_WindowsOpenGL\gluegen-rt.jar;C:\Users\顯闉\Downloads\JAR_WindowsOpenGL\jogl-all-natives-windows-amd64.jar;C:\Users\顯闉\Downloads\JAR_WindowsOpenGL\jogl-all.jar;D:\IntelliJ IDEA Community Edition 2024.2.1\lib\idea_rt.jar
+Launcher Type: SUN_STANDARD
+
+Environment Variables:
+PATH=C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files\Microsoft\jdk-11.0.16.101-hotspot\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files\Wolfram Research\WolframScript\;C:\Program Files\Git\cmd;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;D:\WinSCP\;C:\Users\顯闉\AppData\Local\Programs\Python\Launcher\;C:\Users\顯闉\AppData\Local\Microsoft\WindowsApps;C:\Users\顯闉\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\顯闉\.dotnet\tools
+USERNAME=顯闉
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 154 Stepping 3, GenuineIntel
+
+
+
+---------------  S Y S T E M  ---------------
+
+OS: Windows 11 , 64 bit Build 26100 (10.0.26100.7920)
+
+CPU:total 12 (initial active 12) (6 cores per cpu, 2 threads per core) family 6 model 154 stepping 3, cmov, cx8, fxsr, mmx, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, avx, avx2, aes, clmul, erms, 3dnowpref, lzcnt, ht, tsc, tscinvbit, bmi1, bmi2, adx
+
+Memory: 4k page, physical 8106488k(778396k free), swap 18592248k(5635900k free)
+
+vm_info: Java HotSpot(TM) 64-Bit Server VM (25.391-b13) for windows-amd64 JRE (1.8.0_391-b13), built on Oct  4 2023 07:54:08 by "java_re" with MS VC++ 17.1 (VS2022)
+
+time: Thu Mar 19 11:02:02 2026
+timezone: RTZ 2 ( Family 6 Model 154 Stepping 3, GenuineIntel
+elapsed time: 1.721797 seconds (0d 0h 0m 1s)
+
